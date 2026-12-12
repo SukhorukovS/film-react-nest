@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 
-import { FilmsModule } from '../films/films.module';
+import { DatabaseModule } from '../database.module';
 import { OrderController } from './order.controller';
 import { OrderService } from './order.service';
 
 @Module({
-  imports: [FilmsModule],
+  imports: [DatabaseModule],
   controllers: [OrderController],
   providers: [OrderService],
 })

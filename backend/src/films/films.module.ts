@@ -1,24 +1,12 @@
 import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
 
-import { Film, FilmSchema } from './entities/film.entity';
 import { FilmsController } from './films.controller';
 import { FilmsService } from './films.service';
-import { FilmsRepository } from '../repository/film.repository';
-import { MongooseFilmsRepository } from '../repository/mongoose-films.repository';
+import { DatabaseModule } from '../database.module';
 
 @Module({
-  imports: [
-    MongooseModule.forFeature([{ name: Film.name, schema: FilmSchema }]),
-  ],
+  imports: [DatabaseModule],
   controllers: [FilmsController],
-  providers: [
-    FilmsService,
-    {
-      provide: FilmsRepository,
-      useClass: MongooseFilmsRepository,
-    },
-  ],
-  exports: [FilmsRepository],
+  providers: [FilmsService],
 })
 export class FilmsModule {}
