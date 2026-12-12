@@ -7,9 +7,9 @@ import { FilmsModule } from './films/films.module';
 import { OrderModule } from './order/order.module';
 import { PostgresModule } from './postgres.module';
 import { MongoModule } from './mongo.module';
+import { IS_POSTGRES } from './constants';
 
-const connection =
-  process.env.DATABASE_DRIVER === 'postgres' ? PostgresModule : MongoModule;
+const connection = IS_POSTGRES ? PostgresModule : MongoModule;
 
 @Module({
   imports: [
