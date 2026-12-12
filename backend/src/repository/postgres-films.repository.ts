@@ -34,6 +34,24 @@ export class PostgresFilmsRepository extends FilmsRepository {
     sessionId: string,
     places: string[],
   ): Promise<Schedule | null> {
-    return null;
+    const result = await this.scheduleRepository
+      .createQueryBuilder()
+      .update()
+      .set({ taken: () => 'taken || :places' })
+      .where(
+        'id = :sessionId AND "filmId" = :filmId AND NOT (taken && :places)',
+        {
+          sessionId,
+          filmId,
+          places,
+        },
+      )
+      .execute();
+
+    if (result.affected === 0) {
+      return null;
+    }
+
+    return this.scheduleRepository.findOneBy({ id: sessionId });
   }
 }
