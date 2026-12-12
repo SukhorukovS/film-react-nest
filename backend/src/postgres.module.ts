@@ -3,6 +3,8 @@ import { ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Film } from './films/entities/film.orm.entity';
 import { Schedule } from './films/entities/schedule.orm.entity';
+import { FilmsRepository } from './repository/film.repository';
+import { PostgresFilmsRepository } from './repository/postgres-films.repository';
 
 @Module({
   imports: [
@@ -19,6 +21,14 @@ import { Schedule } from './films/entities/schedule.orm.entity';
         synchronize: true,
       }),
     }),
+    TypeOrmModule.forFeature([Film, Schedule]),
   ],
+  providers: [
+    {
+      provide: FilmsRepository,
+      useClass: PostgresFilmsRepository,
+    },
+  ],
+  exports: [FilmsRepository],
 })
 export class PostgresModule {}
