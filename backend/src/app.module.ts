@@ -1,11 +1,15 @@
 import { Module } from '@nestjs/common';
 import { ServeStaticModule } from '@nestjs/serve-static';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { MongooseModule } from '@nestjs/mongoose';
+import { ConfigModule } from '@nestjs/config';
 import * as path from 'node:path';
 
 import { FilmsModule } from './films/films.module';
 import { OrderModule } from './order/order.module';
+import { PostgresModule } from './postgres.module';
+import { MongoModule } from './mongo.module';
+
+const connection =
+  process.env.DATABASE_DRIVER === 'postgres' ? PostgresModule : MongoModule;
 
 @Module({
   imports: [
@@ -18,12 +22,7 @@ import { OrderModule } from './order/order.module';
     ServeStaticModule.forRoot({
       rootPath: path.join(__dirname, '..', 'public'),
     }),
-    MongooseModule.forRootAsync({
-      useFactory: (configService: ConfigService) => ({
-        uri: configService.get<string>('DATABASE_URL'),
-      }),
-      inject: [ConfigService],
-    }),
+    connection,
   ],
   providers: [],
 })

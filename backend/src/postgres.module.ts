@@ -21,4 +21,4 @@ import { Schedule } from './films/entities/schedule.orm.entity';
     }),
   ],
 })
-export class TypeormModule {}
+export class PostgresModule {}
